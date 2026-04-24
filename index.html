@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дэлхийн Элсэлт — Дэлхийн топ сургуулиудад элсэ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #060810;
+  --bg2:    #0C0F1E;
+  --bg3:    #111427;
+  --border: rgba(99,120,255,0.15);
+  --blue:   #4B6BFF;
+  --blue2:  #7B8FFF;
+  --gold:   #F0B429;
+  --teal:   #2DD4BF;
+  --text:   #C8CEED;
+  --muted:  #5A6080;
+  --white:  #FFFFFF;
+  --red:    #FF4560;
+  --green:  #22C55E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* GRID TEXTURE */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(75,107,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(75,107,255,0.03) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  background:rgba(6,8,16,0.9);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--blue),#2E4FCC);
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--white)}
+.logo-text span{color:var(--blue2)}
+.nav-r{display:flex;align-items:center;gap:24px}
+.nav-link{color:var(--muted);font-size:14px;text-decoration:none;transition:color .2s}
+.nav-link:hover{color:var(--white)}
+.nav-btn{
+  background:var(--blue);color:white;border:none;
+  padding:9px 20px;border-radius:8px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.nav-btn:hover{background:#3A5AEE;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 24px 60px;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -10%,rgba(75,107,255,0.22) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 85% 70%,rgba(45,212,191,0.08) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 40% at 15% 80%,rgba(240,180,41,0.06) 0%,transparent 50%);
+}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border);background:rgba(75,107,255,0.08);
+  color:var(--blue2);padding:7px 16px;border-radius:50px;font-size:13px;font-weight:500;
+  margin-bottom:28px;animation:up .7s ease both;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(38px,6.5vw,82px);font-weight:800;
+  color:var(--white);line-height:1.06;margin-bottom:20px;
+  animation:up .7s .08s ease both;
+}
+.hero h1 em{font-style:normal;color:var(--blue2)}
+.hero h1 strong{font-style:normal;
+  background:linear-gradient(90deg,var(--gold),#FF8C42);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:17px;color:var(--muted);max-width:540px;margin:0 auto 40px;
+  line-height:1.75;font-weight:300;animation:up .7s .16s ease both;
+}
+.hero-search{
+  display:flex;gap:0;max-width:580px;margin:0 auto 48px;
+  animation:up .7s .24s ease both;
+  background:var(--bg3);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+}
+.hero-search input{
+  flex:1;background:transparent;border:none;outline:none;
+  padding:16px 20px;font-size:15px;color:var(--white);font-family:'Inter',sans-serif;
+}
+.hero-search input::placeholder{color:var(--muted)}
+.hero-search button{
+  background:var(--blue);color:white;border:none;padding:0 28px;
+  font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;
+  white-space:nowrap;
+}
+.hero-search button:hover{background:#3A5AEE}
+.hero-stats{
+  display:flex;gap:40px;justify-content:center;flex-wrap:wrap;
+  padding-top:40px;border-top:1px solid var(--border);
+  animation:up .7s .32s ease both;
+}
+.hstat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--white)}
+.hstat-num span{color:var(--blue2)}
+.hstat-label{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ── FILTERS ── */
+.filter-bar{
+  position:sticky;top:64px;z-index:100;
+  background:rgba(6,8,16,0.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:16px 48px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.filter-label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-right:4px}
+.filter-btn{
+  padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;
+  border:1px solid var(--border);background:transparent;color:var(--muted);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.filter-btn:hover,.filter-btn.active{
+  border-color:var(--blue);background:rgba(75,107,255,0.12);color:var(--blue2);
+}
+.filter-divider{width:1px;height:24px;background:var(--border);margin:0 4px}
+.filter-count{
+  margin-left:auto;font-size:13px;color:var(--muted);
+  background:var(--bg3);padding:6px 14px;border-radius:8px;border:1px solid var(--border);
+}
+.filter-count span{color:var(--white);font-weight:600}
+
+/* ── UNIS SECTION ── */
+.unis-section{padding:48px 48px 80px;position:relative;z-index:1}
+.unis-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:16px;max-width:1400px;margin:0 auto;
+}
+
+/* ── UNI CARD ── */
+.uni-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:0;overflow:hidden;cursor:pointer;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+  animation:fadeIn .4s ease both;
+}
+.uni-card:hover{
+  transform:translateY(-4px);border-color:rgba(75,107,255,0.4);
+  box-shadow:0 16px 48px rgba(0,0,0,0.4);
+}
+.card-top{
+  display:flex;align-items:flex-start;gap:14px;padding:20px 20px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.rank-badge{
+  min-width:52px;height:52px;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;flex-shrink:0;
+}
+.rank-badge .rnum{font-size:18px;font-weight:800;line-height:1}
+.rank-badge .rlabel{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-top:2px}
+
+/* rank color tiers */
+.tier-1{background:linear-gradient(135deg,rgba(240,180,41,0.2),rgba(255,140,66,0.15));border:1px solid rgba(240,180,41,0.3);color:var(--gold)}
+.tier-2{background:linear-gradient(135deg,rgba(75,107,255,0.2),rgba(123,143,255,0.12));border:1px solid rgba(75,107,255,0.3);color:var(--blue2)}
+.tier-3{background:linear-gradient(135deg,rgba(45,212,191,0.15),rgba(34,197,94,0.1));border:1px solid rgba(45,212,191,0.25);color:var(--teal)}
+.tier-4{background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));border:1px solid var(--border);color:var(--muted)}
+
+.card-info{flex:1;min-width:0}
+.card-flag{font-size:18px;margin-bottom:4px}
+.card-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-name-mn{font-size:12px;color:var(--muted);margin-bottom:8px}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ctag{
+  font-size:10px;padding:3px 8px;border-radius:4px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted);
+}
+.card-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;
+}
+.card-meta-item{display:flex;flex-direction:column;gap:2px}
+.cmeta-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.cmeta-val{font-size:13px;font-weight:600;color:var(--text)}
+.cmeta-val.req{color:var(--gold)}
+.card-apply{
+  background:rgba(75,107,255,0.12);border:1px solid rgba(75,107,255,0.25);
+  color:var(--blue2);padding:8px 16px;border-radius:8px;
+  font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(75,107,255,0.3);
+  transition:all .2s;
+}
+.card-apply:hover{background:var(--blue);color:white;border-color:var(--blue)}
+
+/* ── COUNTRY SECTION HEADERS ── */
+.country-header{
+  display:flex;align-items:center;gap:12px;
+  max-width:1400px;margin:0 auto 20px;
+  padding-top:40px;
+}
+.country-flag-big{font-size:28px}
+.country-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--white)}
+.country-count{font-size:13px;color:var(--muted);margin-left:4px}
+.country-line{flex:1;height:1px;background:var(--border);margin-left:16px}
+
+/* ── CHECKER ── */
+.checker-section{
+  padding:80px 48px;
+  background:linear-gradient(180deg,transparent,rgba(75,107,255,0.04),transparent);
+  position:relative;z-index:1;
+}
+.checker-wrap{max-width:820px;margin:0 auto}
+.section-eyebrow{
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue2);font-weight:600;text-align:center;margin-bottom:12px;
+}
+.section-h{
+  font-family:'Syne',sans-serif;font-size:clamp(28px,3.5vw,46px);
+  font-weight:800;color:var(--white);text-align:center;margin-bottom:12px;
+}
+.section-p{font-size:15px;color:var(--muted);text-align:center;max-width:480px;margin:0 auto 48px;line-height:1.7}
+
+.checker-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:24px;overflow:hidden;
+}
+.checker-head{
+  background:linear-gradient(135deg,#0F1535,#1A2060);
+  border-bottom:1px solid var(--border);padding:36px 48px;text-align:center;
+}
+.checker-head h2{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--white);margin-bottom:6px;
+}
+.checker-head p{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:16px}
+.price-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(240,180,41,0.15);border:1px solid rgba(240,180,41,0.35);
+  color:var(--gold);padding:10px 24px;border-radius:50px;
+  font-size:22px;font-weight:700;font-family:'Syne',sans-serif;
+}
+.checker-body{padding:40px 48px}
+
+/* Step indicator */
+.step-row{display:flex;align-items:center;margin-bottom:36px;gap:0;position:relative}
+.step-row::before{
+  content:'';position:absolute;top:16px;left:0;right:0;height:1px;
+  background:var(--border);z-index:0;
+}
+.sitem{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;gap:6px}
+.sbubble{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--border);background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--muted);transition:all .3s;
+}
+.sbubble.active{border-color:var(--blue);background:var(--blue);color:white}
+.sbubble.done{border-color:var(--teal);background:var(--teal);color:var(--bg)}
+.slabel{font-size:11px;color:var(--muted);text-align:center;transition:color .3s}
+.slabel.active{color:var(--blue2)}
+
+/* Form */
+.fstep{display:none}
+.fstep.active{display:block;animation:up .35s ease both}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fg.full{grid-template-columns:1fr}
+.fgrp{display:flex;flex-direction:column;gap:6px}
+.fgrp label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+.fgrp input,.fgrp select,.fgrp textarea{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:10px;padding:13px 15px;color:var(--white);
+  font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;
+}
+.fgrp input:focus,.fgrp select:focus{border-color:var(--blue)}
+.fgrp select option{background:var(--bg2)}
+
+/* Score helper */
+.score-hint{
+  background:rgba(240,180,41,0.08);border:1px solid rgba(240,180,41,0.2);
+  border-radius:10px;padding:14px 18px;margin:16px 0;
+  font-size:13px;color:var(--text);line-height:1.6;
+}
+.score-hint strong{color:var(--gold)}
+
+/* Upload */
+.uarea{
+  border:2px dashed var(--border);border-radius:14px;
+  padding:32px 24px;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;margin-bottom:12px;
+}
+.uarea:hover{border-color:var(--blue);background:rgba(75,107,255,0.04)}
+.uarea input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uicon{font-size:32px;margin-bottom:8px}
+.utitle{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.usub{font-size:12px;color:var(--muted)}
+.flist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fitem{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:8px;padding:9px 12px;font-size:12px;
+}
+.fitem-name{flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fitem-rm{color:var(--muted);cursor:pointer;font-size:14px;transition:color .2s;flex-shrink:0}
+.fitem-rm:hover{color:var(--red)}
+
+/* Payment */
+.pay-box{
+  background:rgba(255,255,255,0.02);border:1px solid var(--border);
+  border-radius:16px;padding:28px 24px;text-align:center;margin-bottom:20px;
+}
+.pay-amt{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--gold)}
+.pay-lbl{font-size:13px;color:var(--muted);margin-bottom:20px;margin-top:2px}
+.pay-methods{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.pmethod{
+  padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;
+  border:1px solid var(--border);background:transparent;color:var(--muted);
+  cursor:pointer;transition:all .2s;
+}
+.pmethod.sel,.pmethod:hover{border-color:var(--blue);background:rgba(75,107,255,0.1);color:var(--blue2)}
+.qbtn{
+  background:linear-gradient(135deg,#1A56DB,#3B5FEE);color:white;border:none;
+  border-radius:12px;padding:14px 36px;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.qbtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.bank-table{text-align:left;background:rgba(255,255,255,0.02);border-radius:10px;padding:16px 20px}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px}
+.brow:last-child{border-bottom:none}
+.bk{color:var(--muted)}.bv{color:var(--white);font-weight:600}
+
+/* Form navigation buttons */
+.fnav{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.fprev{
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  padding:12px 24px;border-radius:10px;font-size:14px;cursor:pointer;transition:all .2s;
+}
+.fprev:hover{border-color:var(--text);color:var(--text)}
+.fnext{
+  background:linear-gradient(135deg,var(--blue),#2E4FCC);color:white;border:none;
+  padding:12px 32px;border-radius:10px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .25s;box-shadow:0 4px 20px rgba(75,107,255,0.35);
+}
+.fnext:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(75,107,255,0.5)}
+
+/* Result */
+.res-box{border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
+.res-box.pass{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25)}
+.res-box.partial{background:rgba(240,180,41,0.08);border:1px solid rgba(240,180,41,0.25)}
+.res-box.fail{background:rgba(255,69,96,0.08);border:1px solid rgba(255,69,96,0.2)}
+.res-icon{font-size:52px;margin-bottom:14px}
+.res-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:10px}
+.res-title.pass{color:#4ADE80}.res-title.partial{color:var(--gold)}.res-title.fail{color:#F87171}
+.res-desc{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.match-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.match-tag{
+  padding:7px 14px;border-radius:8px;font-size:12px;font-weight:500;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--text);
+  display:flex;align-items:center;gap:6px;
+}
+.breakdown{
+  background:rgba(255,255,255,0.02);border:1px solid var(--border);
+  border-radius:12px;padding:16px 20px;margin-top:16px;text-align:left;
+}
+.bdrow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;
+}
+.bdrow:last-child{border-bottom:none}
+.bdk{color:var(--muted)}.bdv{font-weight:600}
+.bdv.ok{color:#4ADE80}.bdv.warn{color:var(--gold)}.bdv.bad{color:#F87171}
+
+.advice-box{
+  background:rgba(75,107,255,0.06);border:1px solid rgba(75,107,255,0.2);
+  border-radius:12px;padding:18px 22px;margin-top:16px;text-align:left;
+}
+.advice-box h4{font-size:13px;color:var(--blue2);font-weight:600;margin-bottom:10px}
+.advice-box ul{padding-left:18px;color:var(--muted);font-size:13px;line-height:2}
+
+/* ── MODAL ── */
+.modal-ov{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;
+}
+.modal-ov.open{display:flex;animation:fadeIn .2s ease}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);border-radius:20px;
+  padding:36px 32px;max-width:420px;width:90%;text-align:center;
+  animation:scaleIn .3s ease both;position:relative;
+}
+.modal-x{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.modal-x:hover{color:var(--white)}
+.modal-h{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--white);margin-bottom:6px}
+.modal-p{font-size:13px;color:var(--muted);margin-bottom:20px}
+.qr-area{
+  background:white;border-radius:14px;width:160px;height:160px;
+  margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:72px;
+}
+.timer-txt{font-size:13px;color:var(--muted);margin-bottom:18px}
+.timer-txt strong{color:var(--gold);font-family:'Syne',sans-serif;font-size:16px}
+
+/* ── HOW ── */
+.how-section{padding:80px 48px;position:relative;z-index:1}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px;margin:0 auto}
+.how-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:28px 22px;text-align:center;position:relative;overflow:hidden;
+}
+.how-card::after{
+  content:attr(data-n);
+  position:absolute;top:10px;right:14px;
+  font-family:'Syne',sans-serif;font-size:56px;font-weight:800;
+  color:rgba(75,107,255,0.07);line-height:1;
+}
+.how-icon{font-size:32px;margin-bottom:14px}
+.how-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:8px}
+.how-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+.testi-section{padding:80px 48px;position:relative;z-index:1}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1000px;margin:0 auto}
+.tcard{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px}
+.tstars{font-size:14px;margin-bottom:10px}
+.ttext{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:18px;font-style:italic}
+.tauthor{display:flex;align-items:center;gap:10px}
+.tavatar{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;color:white;
+}
+.tname{font-weight:600;font-size:13px;color:var(--white)}
+.tuni{font-size:11px;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:56px 48px 28px;position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+.fbrand-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px}
+.fcol h5{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fcol ul a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.fcol ul a:hover{color:var(--blue2)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);max-width:1200px;margin:0 auto;
+}
+
+/* ── UTILS ── */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+.hidden{display:none!important}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue),#2E4FCC);color:white;border:none;
+  padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:8px;
+  text-decoration:none;box-shadow:0 4px 20px rgba(75,107,255,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(75,107,255,0.45)}
+
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-r .nav-link{display:none}
+  .hero{padding:90px 20px 50px}
+  .filter-bar{padding:12px 16px}
+  .unis-section,.checker-section,.how-section,.testi-section{padding:48px 16px}
+  .checker-body{padding:28px 20px}
+  .checker-head{padding:28px 20px}
+  .fg{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">🌍</div>
+    <span class="logo-text">Дэлхийн<span>Элсэлт</span></span>
+  </a>
+  <div class="nav-r">
+    <a class="nav-link" href="#unis">Сургуулиуд</a>
+    <a class="nav-link" href="#how">Яаж ажилладаг</a>
+    <a class="nav-btn" href="#checker">🎓 Шалгуулах — 20,000₮</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-pill">🏆 QS World University Rankings 2025</div>
+    <h1>Дэлхийн <em>шилдэг</em><br>сургуулиудад<br><strong>элсэлтээ хий</strong></h1>
+    <p class="hero-sub">MIT, Oxford, Harvard — дэлхийн топ 500 их сургуулийн жагсаалтыг харж, 20,000₮-өөр тохирох сургуулиудаа мэд.</p>
+    <div class="hero-search">
+      <input type="text" id="heroSearch" placeholder="🔍  Сургуулийн нэр, улс орон, мэргэжлээр хайх...">
+      <button onclick="doHeroSearch()">Хайх</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hstat-num"><span>500</span>+</div>
+        <div class="hstat-label">Дэлхийн топ сургууль</div>
+      </div>
+      <div>
+        <div class="hstat-num"><span>60</span>+</div>
+        <div class="hstat-label">Улс орон</div>
+      </div>
+      <div>
+        <div class="hstat-num"><span>1,200</span>+</div>
+        <div class="hstat-label">Монгол оюутан гадаадад</div>
+      </div>
+      <div>
+        <div class="hstat-num"><span>98</span>%</div>
+        <div class="hstat-label">Хүлээн авагдсан оюутан</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filter-bar" id="filterBar">
+  <span class="filter-label">Улс:</span>
+  <button class="filter-btn active" onclick="setFilter('country','all',this)">🌍 Бүгд</button>
+  <button class="filter-btn" onclick="setFilter('country','US',this)">🇺🇸 АНУ</button>
+  <button class="filter-btn" onclick="setFilter('country','UK',this)">🇬🇧 Англи</button>
+  <button class="filter-btn" onclick="setFilter('country','AU',this)">🇦🇺 Австрали</button>
+  <button class="filter-btn" onclick="setFilter('country','CA',this)">🇨🇦 Канад</button>
+  <button class="filter-btn" onclick="setFilter('country','DE',this)">🇩🇪 Герман</button>
+  <button class="filter-btn" onclick="setFilter('country','JP',this)">🇯🇵 Япон</button>
+  <button class="filter-btn" onclick="setFilter('country','KR',this)">🇰🇷 Солонгос</button>
+  <button class="filter-btn" onclick="setFilter('country','CN',this)">🇨🇳 Хятад</button>
+  <button class="filter-btn" onclick="setFilter('country','SG',this)">🇸🇬 Сингапур</button>
+  <div class="filter-divider"></div>
+  <span class="filter-label">Зэрэг:</span>
+  <button class="filter-btn active" onclick="setFilter('level','all',this)">Бүгд</button>
+  <button class="filter-btn" onclick="setFilter('level','bachelor',this)">Бакалавр</button>
+  <button class="filter-btn" onclick="setFilter('level','master',this)">Магистр</button>
+  <button class="filter-btn" onclick="setFilter('level','phd',this)">PhD</button>
+  <div class="filter-count">Харуулж байна: <span id="visCount">40</span> сургууль</div>
+</div>
+
+<!-- UNIVERSITIES -->
+<section class="unis-section" id="unis">
+  <div id="uniContainer" style="max-width:1400px;margin:0 auto"></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-eyebrow">Үйл явц</div>
+  <h2 class="section-h" style="margin-bottom:8px">Хэрхэн ажилладаг вэ?</h2>
+  <p class="section-p">Дөрвөн алхмаар таны олон улсын элсэлтийн мөрөөдөл бодит болно</p>
+  <div class="how-grid">
+    <div class="how-card" data-n="1">
+      <div class="how-icon">📋</div>
+      <div class="how-title">Мэдээллээ бөглө</div>
+      <div class="how-desc">ЭЕШ, ГПА, хэл мэдлэг, сонирхолоо оруулна.</div>
+    </div>
+    <div class="how-card" data-n="2">
+      <div class="how-icon">📂</div>
+      <div class="how-title">Материал илгээ</div>
+      <div class="how-desc">Диплом, дүнгийн хуудас, паспортаа upload хийнэ.</div>
+    </div>
+    <div class="how-card" data-n="3">
+      <div class="how-icon">💳</div>
+      <div class="how-title">20,000₮ төлөх</div>
+      <div class="how-desc">QPay эсвэл картаар хурдан найдвартай төлнө.</div>
+    </div>
+    <div class="how-card" data-n="4">
+      <div class="how-icon">🎯</div>
+      <div class="how-title">Үр дүн авах</div>
+      <div class="how-desc">Тохирох сургуулиуд, тэтгэлэг, зөвлөмжөө авна.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKER -->
+<section class="checker-section" id="checker">
+  <div class="checker-wrap">
+    <div class="section-eyebrow">Элсэлт Шалгагч</div>
+    <h2 class="section-h">Таны оноо хаашаа хүрэх вэ?</h2>
+    <p class="section-p">500+ дэлхийн их сургуулийн шаардлагатай харьцуулан дүгнэнэ</p>
+
+    <div class="checker-card">
+      <div class="checker-head">
+        <h2>🌍 Олон Улсын Элсэлт Шалгагч</h2>
+        <p>MIT-аас эхлэн Монголын оюутанд хамгийн ойр сургуулиудыг тодорхойлно</p>
+        <div class="price-pill">💰 20,000₮</div>
+      </div>
+      <div class="checker-body">
+        <!-- Steps -->
+        <div class="step-row">
+          <div class="sitem"><div class="sbubble active" id="sb1">1</div><div class="slabel active" id="sl1">Мэдээлэл</div></div>
+          <div class="sitem"><div class="sbubble" id="sb2">2</div><div class="slabel" id="sl2">Материал</div></div>
+          <div class="sitem"><div class="sbubble" id="sb3">3</div><div class="slabel" id="sl3">Төлбөр</div></div>
+          <div class="sitem"><div class="sbubble" id="sb4">4</div><div class="slabel" id="sl4">Үр дүн</div></div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="fstep active" id="fs1">
+          <div class="fg">
+            <div class="fgrp"><label>Овог нэр</label><input type="text" id="c_name" placeholder="Батаа Болд"></div>
+            <div class="fgrp"><label>И-мэйл</label><input type="email" id="c_email" placeholder="bataa@gmail.com"></div>
+          </div>
+          <div class="fg">
+            <div class="fgrp"><label>Утас</label><input type="tel" id="c_phone" placeholder="9900-0000"></div>
+            <div class="fgrp"><label>Төрсөн он</label><input type="number" id="c_year" placeholder="2004" min="1970" max="2010"></div>
+          </div>
+          <div class="fg">
+            <div class="fgrp">
+              <label>ЭЕШ нийт оноо (0–800)</label>
+              <input type="number" id="c_eesh" placeholder="500" min="0" max="800">
+            </div>
+            <div class="fgrp">
+              <label>ГПА / Голч дүн (0–4.0)</label>
+              <input type="number" id="c_gpa" placeholder="3.5" min="0" max="4" step="0.1">
+            </div>
+          </div>
+          <div class="score-hint">
+            💡 <strong>ЭЕШ→GPA харьцуулалт:</strong>
+            680+ = GPA 3.7+ (MIT, Oxford боломжтой) &nbsp;·&nbsp;
+            560+ = GPA 3.3+ (Australia, Canada) &nbsp;·&nbsp;
+            400+ = GPA 2.7+ (China, Hungary, Malaysia)
+          </div>
+          <div class="fg">
+            <div class="fgrp">
+              <label>IELTS оноо</label>
+              <select id="c_ielts">
+                <option value="0">IELTS байхгүй</option>
+                <option value="5">5.0 – 5.5</option>
+                <option value="6">6.0</option>
+                <option value="6.5">6.5</option>
+                <option value="7">7.0</option>
+                <option value="7.5">7.5+</option>
+              </select>
+            </div>
+            <div class="fgrp">
+              <label>TOEFL оноо</label>
+              <select id="c_toefl">
+                <option value="0">TOEFL байхгүй</option>
+                <option value="60">60–79</option>
+                <option value="80">80–89</option>
+                <option value="90">90–99</option>
+                <option value="100">100+</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fgrp">
+              <label>Хятад хэл (HSK)</label>
+              <select id="c_hsk">
+                <option value="0">Байхгүй</option>
+                <option value="1">HSK 1–2</option>
+                <option value="3">HSK 3–4</option>
+                <option value="5">HSK 5–6</option>
+              </select>
+            </div>
+            <div class="fgrp">
+              <label>Герман хэл (TestDaF/DSH)</label>
+              <select id="c_de">
+                <option value="0">Байхгүй</option>
+                <option value="b1">B1–B2</option>
+                <option value="c1">C1–C2 / TestDaF</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <div class="fgrp">
+              <label>Сонирхож буй мэргэжил</label>
+              <select id="c_major">
+                <option value="cs">Компьютер / IT / AI</option>
+                <option value="eng">Инженер / Технологи</option>
+                <option value="business">Бизнес / MBA / Санхүү</option>
+                <option value="medicine">Анагаах (MBBS / MD)</option>
+                <option value="science">Байгалийн шинжлэх ухаан</option>
+                <option value="law">Эрх зүй / LLM</option>
+                <option value="arts">Урлаг / Дизайн / Хүмүүнлэг</option>
+                <option value="language">Хэл / Орчуулга</option>
+                <option value="other">Бусад</option>
+              </select>
+            </div>
+            <div class="fgrp">
+              <label>Зэрэг</label>
+              <select id="c_level">
+                <option value="bachelor">Бакалавр</option>
+                <option value="master">Магистр</option>
+                <option value="phd">Доктор PhD</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg full">
+            <div class="fgrp">
+              <label>Сонирхдог улс (олон сонгож болно)</label>
+              <select id="c_country">
+                <option value="any">Дурын улс — хамгий н сайн тохирохыг сонго</option>
+                <option value="us">🇺🇸 АНУ</option>
+                <option value="uk">🇬🇧 Нэгдсэн Вант Улс</option>
+                <option value="au">🇦🇺 Австрали</option>
+                <option value="ca">🇨🇦 Канад</option>
+                <option value="de">🇩🇪 Герман</option>
+                <option value="jp">🇯🇵 Япон</option>
+                <option value="kr">🇰🇷 Солонгос</option>
+                <option value="cn">🇨🇳 Хятад</option>
+                <option value="sg">🇸🇬 Сингапур</option>
+                <option value="nl">🇳🇱 Нидерланд</option>
+              </select>
+            </div>
+          </div>
+          <div class="fnav">
+            <button class="fnext" onclick="goFS(2)">Дараа → Материал</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="fstep" id="fs2">
+          <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px">Дараах баримт бичгүүдийг хавсаргана уу. Элсэлтийн хүсэлт явуулахад ашиглагдана.</p>
+
+          <div class="uarea"><input type="file" multiple accept=".pdf,.jpg,.png" onchange="addF(event,'ul1')">
+            <div class="uicon">📄</div><div class="utitle">Бүрэн дунд / Дипломын гэрчилгээ</div><div class="usub">PDF эсвэл JPG, PNG</div>
+          </div><div class="flist" id="ul1"></div>
+
+          <div class="uarea"><input type="file" multiple accept=".pdf,.jpg,.png" onchange="addF(event,'ul2')">
+            <div class="uicon">📊</div><div class="utitle">Дүнгийн хуудас (Official Transcript)</div><div class="usub">Сургуулийн тамга, гарын үсэгтэй</div>
+          </div><div class="flist" id="ul2"></div>
+
+          <div class="uarea"><input type="file" multiple accept=".pdf,.jpg,.png" onchange="addF(event,'ul3')">
+            <div class="uicon">🛂</div><div class="utitle">Паспорт / Иргэний үнэмлэх</div><div class="usub">Хүчинтэй, тодорхой харагдах</div>
+          </div><div class="flist" id="ul3"></div>
+
+          <div class="uarea"><input type="file" multiple accept=".pdf,.jpg,.png" onchange="addF(event,'ul4')">
+            <div class="uicon">🌐</div><div class="utitle">Хэлний сертификат — IELTS, TOEFL, HSK (Заавал биш)</div><div class="usub">Хэрэв байвал нэмж оруулна</div>
+          </div><div class="flist" id="ul4"></div>
+
+          <div class="uarea"><input type="file" multiple accept=".pdf,.jpg,.png" onchange="addF(event,'ul5')">
+            <div class="uicon">🏆</div><div class="utitle">Нэмэлт баримт — Олимпиад, шагнал, ажлын туршлага</div><div class="usub">Ямар ч нэмэлт баримт бичиг</div>
+          </div><div class="flist" id="ul5"></div>
+
+          <div class="fnav">
+            <button class="fprev" onclick="goFS(1)">← Буцах</button>
+            <button class="fnext" onclick="goFS(3)">Дараа → Төлбөр</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="fstep" id="fs3">
+          <div class="pay-box">
+            <div class="pay-amt">20,000₮</div>
+            <div class="pay-lbl">Дэлхийн 500+ сургуулийн шалгалт — нэг удаагийн хураамж</div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Төлбөрийн аргаа сонгоно уу:</p>
+            <div class="pay-methods">
+              <div class="pmethod sel" id="pm_q" onclick="selPay('q')">📱 QPay</div>
+              <div class="pmethod" id="pm_c" onclick="selPay('c')">💳 Карт</div>
+              <div class="pmethod" id="pm_b" onclick="selPay('b')">🏦 Банк</div>
+            </div>
+            <div id="pq">
+              <button class="qbtn" onclick="openModal()">📱 QPay QR код авах</button>
+              <div style="font-size:12px;color:var(--muted);margin-top:10px">QPay аппаа нээж QR уншуулна уу</div>
+            </div>
+            <div id="pc" style="display:none;text-align:left;margin-top:4px">
+              <div class="fg">
+                <div class="fgrp"><label>Картын дугаар</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtC(this)"></div>
+                <div class="fgrp"><label>Эзэмшигчийн нэр</label><input type="text" placeholder="BATAA BOLD"></div>
+                <div class="fgrp"><label>Дуусах огноо</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+                <div class="fgrp"><label>CVV</label><input type="text" placeholder="•••" maxlength="3"></div>
+              </div>
+            </div>
+            <div id="pb" style="display:none;margin-top:4px">
+              <div class="bank-table">
+                <div class="brow"><span class="bk">Банк</span><span class="bv">Хаан Банк</span></div>
+                <div class="brow"><span class="bk">Дансны дугаар</span><span class="bv">5001234567</span></div>
+                <div class="brow"><span class="bk">Хүлээн авагч</span><span class="bv">Дэлхийн Элсэлт ХХК</span></div>
+                <div class="brow"><span class="bk">Дүн</span><span class="bv" style="color:var(--gold)">20,000₮</span></div>
+                <div class="brow"><span class="bk">Гүйлгээний утга</span><span class="bv" id="txid">—</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="fnav">
+            <button class="fprev" onclick="goFS(2)">← Буцах</button>
+            <button class="fnext" onclick="procPay(this)">✅ Баталгаажуулах</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 RESULT -->
+        <div class="fstep" id="fs4" style="display:none">
+          <div id="resContent"></div>
+          <div style="text-align:center;margin-top:24px">
+            <button class="btn-primary" onclick="resetCheck()">🔄 Дахин шалгах</button>
+          </div>
+        </div>
+
+      </div><!-- /checker-body -->
+    </div><!-- /checker-card -->
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="section-eyebrow">Амжилтын Түүх</div>
+  <h2 class="section-h" style="margin-bottom:8px">Манай оюутнуудын туршлага</h2>
+  <p class="section-p" style="margin-bottom:36px">Дэлхийн топ сургуульд орсон монгол оюутнуудын үнэн туршлага</p>
+  <div class="testi-grid">
+    <div class="tcard">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <div class="ttext">"ЭЕШ-ийн оноогоороо яг аль сургуульд хүрэхийг мэдсэн. Одоо NUS-д суралцаж байна — зөвлөмж нь 100% зөв байлаа!"</div>
+      <div class="tauthor"><div class="tavatar">Г</div><div><div class="tname">Ганбаяр Т.</div><div class="tuni">NUS Singapore — CS, 2024</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <div class="ttext">"Герман руу явахыг хүссэн боловч хэл мэдлэггүй байсан. Систем нь англи хэлтэй программ санал болгосон — TU Munich-д одоо байна!"</div>
+      <div class="tauthor"><div class="tavatar">О</div><div><div class="tname">Оюунтунгалаг Д.</div><div class="tuni">TU Munich — Engineering, 2023</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <div class="ttext">"Melbourne их сургуульд элсэх материалаа сайтаар дамжуулан илгээлаа — 3 долоо хоногийн дотор зөвшөөрөл ирсэн!"</div>
+      <div class="tauthor"><div class="tavatar">Б</div><div><div class="tname">Болормаа С.</div><div class="tuni">Univ. of Melbourne — Business, 2024</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a class="logo" href="#"><div class="logo-mark">🌍</div><span class="logo-text">Дэлхийн<span>Элсэлт</span></span></a>
+      <p class="fbrand-desc">Монгол оюутнуудад дэлхийн 500+ тэргүүлэгч их сургуульд элсэх боломжийг олгодог найдвартай платформ.</p>
+    </div>
+    <div class="fcol"><h5>Улс орнуудаар</h5><ul>
+      <li><a href="#">🇺🇸 АНУ</a></li><li><a href="#">🇬🇧 Нэгдсэн Вант Улс</a></li>
+      <li><a href="#">🇦🇺 Австрали</a></li><li><a href="#">🇩🇪 Герман</a></li>
+      <li><a href="#">🇨🇳 Хятад</a></li><li><a href="#">Бусад →</a></li>
+    </ul></div>
+    <div class="fcol"><h5>Мэргэжлээр</h5><ul>
+      <li><a href="#">Компьютер / IT</a></li><li><a href="#">Анагаах ухаан</a></li>
+      <li><a href="#">Бизнес / MBA</a></li><li><a href="#">Инженер</a></li>
+      <li><a href="#">Эрх зүй</a></li>
+    </ul></div>
+    <div class="fcol"><h5>Холбоо барих</h5><ul>
+      <li><a href="#">📞 7700-1111</a></li><li><a href="#">✉️ info@delkhii.mn</a></li>
+      <li><a href="#">💬 Facebook</a></li><li><a href="#">📍 Улаанбаатар</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Дэлхийн Элсэлт. Бүх эрх хамгаалагдсан.</span>
+    <span>🔒 SSL шифрлэгдсэн · QS Rankings 2025 дата</span>
+  </div>
+</footer>
+
+<!-- QPay MODAL -->
+<div class="modal-ov" id="qModal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-h">📱 QPay</div>
+    <div class="modal-p">QPay аппаа нээж доорх QR кодыг уншуулна уу</div>
+    <div class="qr-area">🟦</div>
+    <div class="timer-txt">Хугацаа: <strong id="tmr">05:00</strong></div>
+    <button class="btn-primary" style="width:100%;justify-content:center" onclick="paySuccess()">✅ Төлбөр хийлаа</button>
+    <p style="font-size:11px;color:var(--muted);margin-top:10px">Demo горим — жинхэнэ дансаас хасагдахгүй</p>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   UNIVERSITY DATA
+═══════════════════════════════ */
+const UNIS = [
+  // USA
+  {rank:1, name:'MIT',name_mn:'Массачусетсийн Технологийн Хүрээлэн',country:'US',flag:'🇺🇸',city:'Cambridge',req_eesh:720,req_gpa:3.9,req_ielts:7.0,req_toefl:100,tuition:'$57,000/жил',tags:['Инженер','CS','Шинжлэх Ухаан'],levels:['bachelor','master','phd'],majors:['cs','eng','science']},
+  {rank:4, name:'Harvard University',name_mn:'Харвардын Их Сургууль',country:'US',flag:'🇺🇸',city:'Cambridge',req_eesh:730,req_gpa:3.9,req_ielts:7.0,req_toefl:100,tuition:'$54,000/жил',tags:['Эрх зүй','Анагаах','Бизнес','Шинжлэх Ухаан'],levels:['bachelor','master','phd'],majors:['law','medicine','business','science']},
+  {rank:6, name:'Stanford University',name_mn:'Стэнфордын Их Сургууль',country:'US',flag:'🇺🇸',city:'Stanford',req_eesh:720,req_gpa:3.9,req_ielts:7.0,req_toefl:100,tuition:'$56,000/жил',tags:['CS','Бизнес','Инженер'],levels:['bachelor','master','phd'],majors:['cs','business','eng']},
+  {rank:10, name:'Caltech',name_mn:'Калифорнийн Технологийн Хүрээлэн',country:'US',flag:'🇺🇸',city:'Pasadena',req_eesh:710,req_gpa:3.8,req_ielts:7.0,req_toefl:100,tuition:'$58,000/жил',tags:['Физик','Инженер','CS'],levels:['bachelor','master','phd'],majors:['cs','eng','science']},
+  {rank:13, name:'University of Chicago',name_mn:'Чикагогийн Их Сургууль',country:'US',flag:'🇺🇸',city:'Chicago',req_eesh:690,req_gpa:3.8,req_ielts:7.0,req_toefl:104,tuition:'$60,000/жил',tags:['Эдийн Засаг','Бизнес','Эрх Зүй'],levels:['bachelor','master','phd'],majors:['business','law','science']},
+  {rank:17, name:'Yale University',name_mn:'Йелийн Их Сургууль',country:'US',flag:'🇺🇸',city:'New Haven',req_eesh:700,req_gpa:3.85,req_ielts:7.0,req_toefl:100,tuition:'$59,000/жил',tags:['Эрх Зүй','Анагаах','Урлаг'],levels:['bachelor','master','phd'],majors:['law','medicine','arts']},
+  {rank:20, name:'Columbia University',name_mn:'Колумбын Их Сургууль',country:'US',flag:'🇺🇸',city:'New York',req_eesh:690,req_gpa:3.8,req_ielts:7.0,req_toefl:100,tuition:'$61,000/жил',tags:['Бизнес','Сэтгүүлзүй','Инженер'],levels:['bachelor','master','phd'],majors:['business','eng','arts']},
+  {rank:25, name:'Cornell University',name_mn:'Корнеллийн Их Сургууль',country:'US',flag:'🇺🇸',city:'Ithaca',req_eesh:680,req_gpa:3.75,req_ielts:7.0,req_toefl:100,tuition:'$57,000/жил',tags:['Инженер','Бизнес','Архитектур'],levels:['bachelor','master','phd'],majors:['eng','business','arts']},
+  {rank:34, name:'University of Michigan',name_mn:'Мичиганы Их Сургууль',country:'US',flag:'🇺🇸',city:'Ann Arbor',req_eesh:640,req_gpa:3.6,req_ielts:6.5,req_toefl:95,tuition:'$50,000/жил',tags:['Инженер','Бизнес','Анагаах'],levels:['bachelor','master','phd'],majors:['eng','business','medicine']},
+  {rank:55, name:'University of Texas Austin',name_mn:'Тэхасын Их Сургууль',country:'US',flag:'🇺🇸',city:'Austin',req_eesh:580,req_gpa:3.3,req_ielts:6.5,req_toefl:90,tuition:'$38,000/жил',tags:['Инженер','CS','Бизнес'],levels:['bachelor','master','phd'],majors:['cs','eng','business']},
+
+  // UK
+  {rank:3, name:'University of Oxford',name_mn:'Оксфордын Их Сургууль',country:'UK',flag:'🇬🇧',city:'Oxford',req_eesh:700,req_gpa:3.85,req_ielts:7.5,req_toefl:110,tuition:'£28,000/жил',tags:['Бүх чиглэл'],levels:['bachelor','master','phd'],majors:['cs','eng','law','medicine','business','science','arts']},
+  {rank:5, name:'University of Cambridge',name_mn:'Кэмбрижийн Их Сургууль',country:'UK',flag:'🇬🇧',city:'Cambridge',req_eesh:710,req_gpa:3.9,req_ielts:7.5,req_toefl:110,tuition:'£30,000/жил',tags:['Шинжлэх Ухаан','Технологи','Анагаах'],levels:['bachelor','master','phd'],majors:['cs','eng','medicine','science']},
+  {rank:9, name:'Imperial College London',name_mn:'Лондонгийн Хааны Коллеж',country:'UK',flag:'🇬🇧',city:'London',req_eesh:670,req_gpa:3.7,req_ielts:7.0,req_toefl:100,tuition:'£32,000/жил',tags:['Инженер','Анагаах','CS'],levels:['bachelor','master','phd'],majors:['cs','eng','medicine','science']},
+  {rank:22, name:'UCL',name_mn:'Лондонгийн Коллежийн Их Сургууль',country:'UK',flag:'🇬🇧',city:'London',req_eesh:640,req_gpa:3.5,req_ielts:6.5,req_toefl:92,tuition:'£25,000/жил',tags:['Хүмүүнлэг','Шинжлэх Ухаан','Эрх Зүй'],levels:['bachelor','master','phd'],majors:['law','arts','science','medicine']},
+  {rank:40, name:'University of Edinburgh',name_mn:'Эдинбургийн Их Сургууль',country:'UK',flag:'🇬🇧',city:'Edinburgh',req_eesh:610,req_gpa:3.3,req_ielts:6.5,req_toefl:92,tuition:'£23,000/жил',tags:['Анагаах','Бизнес','Урлаг'],levels:['bachelor','master','phd'],majors:['medicine','business','arts','science']},
+  {rank:62, name:'University of Manchester',name_mn:'Манчестерийн Их Сургууль',country:'UK',flag:'🇬🇧',city:'Manchester',req_eesh:570,req_gpa:3.1,req_ielts:6.5,req_toefl:90,tuition:'£22,000/жил',tags:['Инженер','Бизнес','Шинжлэх Ухаан'],levels:['bachelor','master','phd'],majors:['eng','business','science']},
+
+  // Australia
+  {rank:33, name:'University of Melbourne',name_mn:'Мельбурны Их Сургууль',country:'AU',flag:'🇦🇺',city:'Melbourne',req_eesh:590,req_gpa:3.2,req_ielts:6.5,req_toefl:79,tuition:'A$42,000/жил',tags:['Бизнес','Анагаах','Хуулийн Мэргэжил'],levels:['bachelor','master','phd'],majors:['business','medicine','law','science']},
+  {rank:41, name:'University of Sydney',name_mn:'Сиднейгийн Их Сургууль',country:'AU',flag:'🇦🇺',city:'Sydney',req_eesh:570,req_gpa:3.1,req_ielts:6.5,req_toefl:85,tuition:'A$40,000/жил',tags:['Анагаах','Инженер','Бизнес'],levels:['bachelor','master','phd'],majors:['medicine','eng','business','law']},
+  {rank:53, name:'Australian National University',name_mn:'Австралийн Үндэсний ИС',country:'AU',flag:'🇦🇺',city:'Canberra',req_eesh:560,req_gpa:3.0,req_ielts:6.5,req_toefl:80,tuition:'A$38,000/жил',tags:['Шинжлэх Ухаан','Бодлого','Нийгмийн Ухаан'],levels:['bachelor','master','phd'],majors:['science','law','business']},
+  {rank:69, name:'University of Queensland',name_mn:'Квинслэндийн Их Сургууль',country:'AU',flag:'🇦🇺',city:'Brisbane',req_eesh:540,req_gpa:2.9,req_ielts:6.0,req_toefl:75,tuition:'A$36,000/жил',tags:['Инженер','Байгалийн Ухаан','Хөдөө Аж Ахуй'],levels:['bachelor','master','phd'],majors:['eng','science','medicine']},
+
+  // Canada
+  {rank:28, name:'University of Toronto',name_mn:'Торонтогийн Их Сургууль',country:'CA',flag:'🇨🇦',city:'Toronto',req_eesh:610,req_gpa:3.5,req_ielts:6.5,req_toefl:89,tuition:'C$44,000/жил',tags:['Анагаах','CS','Инженер','Бизнес'],levels:['bachelor','master','phd'],majors:['cs','medicine','eng','business']},
+  {rank:30, name:'McGill University',name_mn:'МакГиллийн Их Сургууль',country:'CA',flag:'🇨🇦',city:'Montreal',req_eesh:600,req_gpa:3.4,req_ielts:6.5,req_toefl:86,tuition:'C$38,000/жил',tags:['Анагаах','Эрх Зүй','Инженер'],levels:['bachelor','master','phd'],majors:['medicine','law','eng','science']},
+  {rank:43, name:'University of British Columbia',name_mn:'Британийн Колумбийн ИС',country:'CA',flag:'🇨🇦',city:'Vancouver',req_eesh:580,req_gpa:3.2,req_ielts:6.5,req_toefl:86,tuition:'C$40,000/жил',tags:['Байгаль','Бизнес','Инженер'],levels:['bachelor','master','phd'],majors:['eng','business','science','arts']},
+
+  // Germany
+  {rank:37, name:'TU Munich',name_mn:'Мюнхений Технологийн Их Сургууль',country:'DE',flag:'🇩🇪',city:'Munich',req_eesh:650,req_gpa:3.5,req_ielts:6.5,req_toefl:88,tuition:'€0 (сургалтын төлбөр байхгүй)',tags:['Инженер','CS','Байгалийн Ухаан'],levels:['bachelor','master','phd'],majors:['cs','eng','science']},
+  {rank:68, name:'LMU Munich',name_mn:'Людвиг-Максимилианы Их Сургууль',country:'DE',flag:'🇩🇪',city:'Munich',req_eesh:600,req_gpa:3.2,req_ielts:6.0,req_toefl:80,tuition:'€0 (сургалтын төлбөр байхгүй)',tags:['Шинжлэх Ухаан','Анагаах','Хуулийн Мэргэжил'],levels:['bachelor','master','phd'],majors:['medicine','law','science','arts']},
+  {rank:87, name:'Heidelberg University',name_mn:'Хайдельбергийн Их Сургууль',country:'DE',flag:'🇩🇪',city:'Heidelberg',req_eesh:560,req_gpa:3.0,req_ielts:6.0,req_toefl:79,tuition:'€0',tags:['Анагаах','Байгалийн Ухаан','Нийгэм'],levels:['bachelor','master','phd'],majors:['medicine','science','arts']},
+  {rank:101, name:'HU Berlin',name_mn:'Берлиний Хумбольдтын Их Сургууль',country:'DE',flag:'🇩🇪',city:'Berlin',req_eesh:530,req_gpa:2.8,req_ielts:6.0,req_toefl:79,tuition:'€0',tags:['Нийгэм','Хэл','Шинжлэх Ухаан'],levels:['bachelor','master','phd'],majors:['arts','science','law']},
+
+  // Japan
+  {rank:32, name:'University of Tokyo',name_mn:'Токиогийн Их Сургууль',country:'JP',flag:'🇯🇵',city:'Tokyo',req_eesh:640,req_gpa:3.5,req_ielts:6.5,req_toefl:79,tuition:'¥535,800/жил',tags:['Инженер','Шинжлэх Ухаан','Анагаах'],levels:['bachelor','master','phd'],majors:['cs','eng','science','medicine']},
+  {rank:49, name:'Kyoto University',name_mn:'Киотогийн Их Сургууль',country:'JP',flag:'🇯🇵',city:'Kyoto',req_eesh:610,req_gpa:3.3,req_ielts:6.5,req_toefl:79,tuition:'¥535,800/жил',tags:['Байгалийн Ухаан','Инженер','Анагаах'],levels:['bachelor','master','phd'],majors:['science','eng','medicine']},
+  {rank:118, name:'Osaka University',name_mn:'Осакагийн Их Сургууль',country:'JP',flag:'🇯🇵',city:'Osaka',req_eesh:560,req_gpa:3.0,req_ielts:6.0,req_toefl:72,tuition:'¥535,800/жил',tags:['Инженер','Анагаах','Биотехнологи'],levels:['bachelor','master','phd'],majors:['eng','medicine','science']},
+
+  // Korea
+  {rank:31, name:'Seoul National University',name_mn:'Сөүлийн Үндэсний Их Сургууль',country:'KR',flag:'🇰🇷',city:'Seoul',req_eesh:620,req_gpa:3.4,req_ielts:6.5,req_toefl:88,tuition:'₩8,000,000/жил',tags:['Инженер','Анагаах','Бизнес'],levels:['bachelor','master','phd'],majors:['cs','eng','medicine','business']},
+  {rank:42, name:'KAIST',name_mn:'Солонгосын Дэвшилтэт Шинжлэх Ухааны Хүрээлэн',country:'KR',flag:'🇰🇷',city:'Daejeon',req_eesh:630,req_gpa:3.5,req_ielts:6.0,req_toefl:83,tuition:'₩5,000,000/жил',tags:['CS','Инженер','AI'],levels:['bachelor','master','phd'],majors:['cs','eng','science']},
+  {rank:56, name:'Yonsei University',name_mn:'Ёнсейн Их Сургууль',country:'KR',flag:'🇰🇷',city:'Seoul',req_eesh:580,req_gpa:3.2,req_ielts:6.5,req_toefl:88,tuition:'₩12,000,000/жил',tags:['Анагаах','Бизнес','Хэл'],levels:['bachelor','master','phd'],majors:['medicine','business','arts']},
+  {rank:67, name:'Korea University',name_mn:'Солонгосын Их Сургууль',country:'KR',flag:'🇰🇷',city:'Seoul',req_eesh:560,req_gpa:3.1,req_ielts:6.5,req_toefl:85,tuition:'₩12,000,000/жил',tags:['Эрх Зүй','Бизнес','Инженер'],levels:['bachelor','master','phd'],majors:['law','business','eng']},
+
+  // Singapore
+  {rank:8, name:'NUS',name_mn:'Сингапурын Үндэсний Их Сургууль',country:'SG',flag:'🇸🇬',city:'Singapore',req_eesh:660,req_gpa:3.7,req_ielts:6.5,req_toefl:100,tuition:'S$17,000/жил',tags:['CS','Бизнес','Инженер','Анагаах'],levels:['bachelor','master','phd'],majors:['cs','business','eng','medicine']},
+  {rank:15, name:'NTU',name_mn:'Нанян Технологийн Их Сургууль',country:'SG',flag:'🇸🇬',city:'Singapore',req_eesh:640,req_gpa:3.5,req_ielts:6.0,req_toefl:90,tuition:'S$16,500/жил',tags:['Инженер','CS','Бизнес'],levels:['bachelor','master','phd'],majors:['cs','eng','business']},
+
+  // China
+  {rank:14, name:'Peking University',name_mn:'Бээжингийн Их Сургууль',country:'CN',flag:'🇨🇳',city:'Beijing',req_eesh:520,req_gpa:3.0,req_ielts:6.0,req_toefl:79,tuition:'¥26,000/жил',tags:['Бүх чиглэл'],levels:['bachelor','master','phd'],majors:['cs','eng','law','medicine','business','science','arts']},
+  {rank:20, name:'Tsinghua University',name_mn:'Цинхуа Их Сургууль',country:'CN',flag:'🇨🇳',city:'Beijing',req_eesh:540,req_gpa:3.1,req_ielts:6.0,req_toefl:79,tuition:'¥26,000/жил',tags:['Инженер','CS','Архитектур'],levels:['bachelor','master','phd'],majors:['cs','eng','science']},
+  {rank:38, name:'Fudan University',name_mn:'Фудан Их Сургууль',country:'CN',flag:'🇨🇳',city:'Shanghai',req_eesh:480,req_gpa:2.8,req_ielts:6.0,req_toefl:79,tuition:'¥24,000/жил',tags:['Бизнес','Хэл','Шинжлэх Ухаан'],levels:['bachelor','master','phd'],majors:['business','arts','science']},
+  {rank:47, name:'SJTU',name_mn:'Шанхайн Жяотун Их Сургууль',country:'CN',flag:'🇨🇳',city:'Shanghai',req_eesh:460,req_gpa:2.7,req_ielts:6.0,req_toefl:79,tuition:'¥22,000/жил',tags:['Инженер','Анагаах','CS'],levels:['bachelor','master','phd'],majors:['cs','eng','medicine']},
+  {rank:90, name:'BLCU',name_mn:'Бээжингийн Хэл Соёлын Их Сургууль',country:'CN',flag:'🇨🇳',city:'Beijing',req_eesh:300,req_gpa:2.5,req_ielts:0,req_toefl:0,tuition:'¥18,000/жил',tags:['Хятад Хэл','Соёл','Орчуулга'],levels:['bachelor','master'],majors:['language','arts']},
+];
+
+/* ═══════════════════════════════
+   RENDER UNIVERSITIES
+═══════════════════════════════ */
+let activeFilters = { country:'all', level:'all' };
+let searchTerm = '';
+
+function getTierClass(rank) {
+  if (rank <= 20) return 'tier-1';
+  if (rank <= 60) return 'tier-2';
+  if (rank <= 100) return 'tier-3';
+  return 'tier-4';
+}
+
+function renderUnis() {
+  let list = UNIS.filter(u => {
+    const cMatch = activeFilters.country === 'all' || u.country === activeFilters.country;
+    const lMatch = activeFilters.level === 'all' || u.levels.includes(activeFilters.level);
+    const sMatch = !searchTerm ||
+      u.name.toLowerCase().includes(searchTerm) ||
+      u.name_mn.toLowerCase().includes(searchTerm) ||
+      u.city.toLowerCase().includes(searchTerm) ||
+      u.tags.some(t => t.toLowerCase().includes(searchTerm));
+    return cMatch && lMatch && sMatch;
+  });
+
+  // Group by country
+  const countries = [
+    {code:'US',name:'Америк (АНУ)',flag:'🇺🇸'},
+    {code:'UK',name:'Нэгдсэн Вант Улс',flag:'🇬🇧'},
+    {code:'AU',name:'Австрали',flag:'🇦🇺'},
+    {code:'CA',name:'Канад',flag:'🇨🇦'},
+    {code:'DE',name:'Герман',flag:'🇩🇪'},
+    {code:'JP',name:'Япон',flag:'🇯🇵'},
+    {code:'KR',name:'Солонгос',flag:'🇰🇷'},
+    {code:'SG',name:'Сингапур',flag:'🇸🇬'},
+    {code:'CN',name:'Хятад',flag:'🇨🇳'},
+  ];
+
+  const container = document.getElementById('uniContainer');
+  container.innerHTML = '';
+
+  let total = 0;
+
+  if (activeFilters.country !== 'all') {
+    // Single country — no headers
+    const html = list.map(u => cardHTML(u)).join('');
+    const grid = document.createElement('div');
+    grid.className = 'unis-grid';
+    grid.innerHTML = html;
+    container.appendChild(grid);
+    total = list.length;
+  } else {
+    countries.forEach(c => {
+      const grp = list.filter(u => u.country === c.code);
+      if (!grp.length) return;
+      total += grp.length;
+
+      const hdr = document.createElement('div');
+      hdr.className = 'country-header';
+      hdr.innerHTML = `<span class="country-flag-big">${c.flag}</span><span class="country-name">${c.name}</span><span class="country-count">(${grp.length} сургууль)</span><div class="country-line"></div>`;
+      container.appendChild(hdr);
+
+      const grid = document.createElement('div');
+      grid.className = 'unis-grid';
+      grid.innerHTML = grp.map(u => cardHTML(u)).join('');
+      container.appendChild(grid);
+    });
+  }
+
+  document.getElementById('visCount').textContent = total;
+}
+
+function cardHTML(u) {
+  return `
+  <div class="uni-card" onclick="scrollToChecker()">
+    <div class="card-top">
+      <div class="rank-badge ${getTierClass(u.rank)}">
+        <div class="rnum">#${u.rank}</div>
+        <div class="rlabel">QS 2025</div>
+      </div>
+      <div class="card-info">
+        <div class="card-flag">${u.flag} ${u.city}</div>
+        <div class="card-name">${u.name}</div>
+        <div class="card-name-mn">${u.name_mn}</div>
+        <div class="card-tags">${u.tags.slice(0,3).map(t=>`<span class="ctag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="card-bottom">
+      <div class="card-meta-item">
+        <span class="cmeta-label">IELTS шаардлага</span>
+        <span class="cmeta-val req">${u.req_ielts > 0 ? u.req_ielts : 'Шаарддаггүй'}</span>
+      </div>
+      <div class="card-meta-item">
+        <span class="cmeta-label">Сургалтын төлбөр</span>
+        <span class="cmeta-val">${u.tuition}</span>
+      </div>
+      <button class="card-apply" onclick="event.stopPropagation();scrollToChecker()">Шалгах →</button>
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════
+   FILTERS
+═══════════════════════════════ */
+const countryFilters = {};
+const levelFilters = {};
+
+function setFilter(type, val, btn) {
+  activeFilters[type] = val;
+  // Unselect all buttons in same group
+  const allBtns = document.querySelectorAll('.filter-btn');
+  // Re-apply based on current active state
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    if (b.onclick && b.onclick.toString().includes(`'${type}'`)) {
+      b.classList.remove('active');
+    }
+  });
+  btn.classList.add('active');
+  renderUnis();
+}
+
+function doHeroSearch() {
+  searchTerm = document.getElementById('heroSearch').value.toLowerCase().trim();
+  document.getElementById('unis').scrollIntoView({behavior:'smooth'});
+  renderUnis();
+}
+
+document.getElementById('heroSearch').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doHeroSearch();
+});
+
+/* ═══════════════════════════════
+   CHECKER
+═══════════════════════════════ */
+let curFS = 1;
+const fileStores = {ul1:[],ul2:[],ul3:[],ul4:[],ul5:[]};
+
+function goFS(n) {
+  if (n === 2 && !validateFS1()) return;
+
+  const cur = document.getElementById(`fs${curFS}`);
+  cur.classList.remove('active');
+  if (curFS === 4) cur.style.display = '';
+
+  curFS = n;
+  const next = document.getElementById(`fs${curFS}`);
+  next.style.display = '';
+  next.classList.add('active');
+
+  for (let i = 1; i <= 4; i++) {
+    const b = document.getElementById(`sb${i}`);
+    const l = document.getElementById(`sl${i}`);
+    b.classList.remove('active','done');
+    l.classList.remove('active');
+    if (i < n) { b.classList.add('done'); b.textContent = '✓'; }
+    else if (i === n) { b.classList.add('active'); b.textContent = i; l.classList.add('active'); }
+    else { b.textContent = i; }
+  }
+
+  if (n === 3) {
+    document.getElementById('txid').textContent = 'DE-' + Math.random().toString(36).substr(2,8).toUpperCase();
+  }
+}
+
+function validateFS1() {
+  const name = document.getElementById('c_name').value.trim();
+  const email = document.getElementById('c_email').value.trim();
+  const eesh = document.getElementById('c_eesh').value;
+  if (!name || !email) { alert('Нэр болон и-мэйл оруулна уу.'); return false; }
+  if (!eesh || +eesh < 0 || +eesh > 800) { alert('ЭЕШ оноогоо зөв оруулна уу.'); return false; }
+  return true;
+}
+
+function addF(evt, id) {
+  fileStores[id].push(...Array.from(evt.target.files));
+  renderFL(id);
+}
+
+function renderFL(id) {
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+  fileStores[id].forEach((f,i) => {
+    const ext = f.name.split('.').pop().toLowerCase();
+    const ico = ext === 'pdf' ? '📄' : '🖼️';
+    const d = document.createElement('div');
+    d.className = 'fitem';
+    d.innerHTML = `<span>${ico}</span><span class="fitem-name">${f.name}</span><span class="fitem-rm" onclick="rmF('${id}',${i})">✕</span>`;
+    el.appendChild(d);
+  });
+}
+
+function rmF(id,i) { fileStores[id].splice(i,1); renderFL(id); }
+
+function selPay(m) {
+  ['q','c','b'].forEach(x => {
+    document.getElementById(`pm_${x}`).classList.remove('sel');
+    document.getElementById(`p${x}`).style.display = 'none';
+  });
+  document.getElementById(`pm_${m}`).classList.add('sel');
+  document.getElementById(`p${m}`).style.display = 'block';
+}
+selPay('q');
+
+function procPay(btn) {
+  btn.textContent = '⏳ Боловсруулж байна...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✅ Баталгаажуулах';
+    btn.disabled = false;
+    showResults();
+  }, 1800);
+}
+
+/* ═══════════════════════════════
+   ELIGIBILITY ENGINE
+═══════════════════════════════ */
+function computeResult() {
+  const eesh  = +document.getElementById('c_eesh').value || 0;
+  const gpa   = +document.getElementById('c_gpa').value || 0;
+  const ielts = +document.getElementById('c_ielts').value || 0;
+  const toefl = +document.getElementById('c_toefl').value || 0;
+  const hsk   = +document.getElementById('c_hsk').value || 0;
+  const de    = document.getElementById('c_de').value;
+  const major = document.getElementById('c_major').value;
+  const level = document.getElementById('c_level').value;
+  const pref  = document.getElementById('c_country').value;
+  const eeshPct = (eesh / 800) * 100;
+
+  // Effective english score
+  const engScore = Math.max(ielts, toefl > 0 ? (toefl / 120) * 9 : 0);
+
+  // Match unis
+  const matches = UNIS.filter(u => {
+    const eeshOK = eesh >= u.req_eesh;
+    const gpaOK  = gpa >= u.req_gpa || gpa === 0;
+    const engOK  = u.req_ielts === 0 || engScore >= u.req_ielts || (u.country === 'CN' && hsk >= 3) || (u.country === 'DE' && de !== '0');
+    const levelOK = u.levels.includes(level);
+    const majorOK = u.majors.includes(major) || u.majors.includes('all');
+    const countryOK = pref === 'any' || u.country.toLowerCase() === pref;
+    return eeshOK && gpaOK && engOK && levelOK && majorOK && countryOK;
+  }).sort((a,b) => a.rank - b.rank);
+
+  // Best matches (top 8)
+  const best = matches.slice(0,8);
+
+  let result = matches.length >= 5 ? 'pass' : matches.length >= 1 ? 'partial' : 'fail';
+
+  // Recommendations
+  const recs = [];
+  if (ielts === 0 && toefl === 0) recs.push('IELTS 6.0+ авснаар АНУ, Австрали, Канадын сургуулиудад нэвтрэх боломж нэмэгдэнэ');
+  if (eeshPct < 70) recs.push('ЭЕШ оноог 70%+ болгосноор QS топ 100 сургуулиуд нэмэгдэнэ');
+  if (gpa < 3.0) recs.push('ГПА 3.0+ байх нь Европ, Азийн сургуулиудад чухал');
+  if (hsk < 3 && (pref === 'cn' || pref === 'any')) recs.push('HSK 3–4 авбал Хятадын топ сургуулиудад тэтгэлэгтэй элсэх боломжтой');
+  if (eeshPct >= 70 && gpa >= 3.0) recs.push('CSC (Хятадын засгийн газрын) эсвэл MEXT (Японы) тэтгэлэгт өргөдлөө гарга');
+
+  return { matches, best, result, eesh, eeshPct, gpa, ielts, toefl, hsk, recs };
+}
+
+function showResults() {
+  const d = computeResult();
+  const name = document.getElementById('c_name').value.trim().split(' ')[0] || 'Оюутан';
+  goFS(4);
+
+  let html = '';
+
+  if (d.result === 'pass') {
+    html = `<div class="res-box pass">
+      <div class="res-icon">🎉</div>
+      <div class="res-title pass">Маш сайн, ${name}!</div>
+      <div class="res-desc">Таны оноо дэлхийн <strong style="color:#4ADE80">${d.matches.length} сургуульд</strong> тохирч байна. Дараах сургуулиудад элсэх бүрэн боломжтой:</div>
+      <div class="match-grid">${d.best.map(u=>`<span class="match-tag">${u.flag} #${u.rank} ${u.name}</span>`).join('')}${d.matches.length>8?`<span class="match-tag" style="color:var(--blue2)">+${d.matches.length-8} нэмэлт</span>`:''}</div>
+    </div>`;
+  } else if (d.result === 'partial') {
+    html = `<div class="res-box partial">
+      <div class="res-icon">⚡</div>
+      <div class="res-title partial">Боломж байна!</div>
+      <div class="res-desc">Таны мэдлэгт тохирсон <strong style="color:var(--gold)">${d.matches.length} сургууль</strong> олдлоо. Зарим шаардлагыг биелүүлснээр илүү өндөр зэрэглэлийн сургуульд элсэх боломжтой.</div>
+      <div class="match-grid">${d.best.map(u=>`<span class="match-tag">${u.flag} #${u.rank} ${u.name}</span>`).join('')}</div>
+    </div>`;
+  } else {
+    html = `<div class="res-box fail">
+      <div class="res-icon">📚</div>
+      <div class="res-title fail">Бэлтгэл хэрэгтэй</div>
+      <div class="res-desc">Одоогийн шаардлага хангаагүй байна. Дараах зөвлөмжийг дагавал 1–2 жилд том сургуульд элсэх боломжтой болно.</div>
+    </div>`;
+  }
+
+  html += `<div class="breakdown">
+    <div class="bdrow"><span class="bdk">ЭЕШ оноо</span><span class="bdv ${d.eeshPct>=75?'ok':d.eeshPct>=55?'warn':'bad'}">${d.eesh} / 800 (${d.eeshPct.toFixed(1)}%)</span></div>
+    <div class="bdrow"><span class="bdk">ГПА</span><span class="bdv ${d.gpa>=3.5?'ok':d.gpa>=2.8?'warn':'bad'}">${d.gpa||'—'} / 4.0</span></div>
+    <div class="bdrow"><span class="bdk">IELTS</span><span class="bdv ${d.ielts>=7?'ok':d.ielts>=6?'warn':'bad'}">${d.ielts||'Байхгүй'}</span></div>
+    <div class="bdrow"><span class="bdk">TOEFL</span><span class="bdv ${d.toefl>=100?'ok':d.toefl>=80?'warn':'bad'}">${d.toefl||'Байхгүй'}</span></div>
+    <div class="bdrow"><span class="bdk">Тохирсон сургуулийн тоо</span><span class="bdv ${d.matches.length>=5?'ok':d.matches.length>=1?'warn':'bad'}">${d.matches.length} сургууль</span></div>
+    <div class="bdrow"><span class="bdk">Хамгийн өндөр боломжит зэрэглэл</span><span class="bdv ok">${d.best.length?'QS #'+d.best[0].rank+' — '+d.best[0].name:'—'}</span></div>
+  </div>`;
+
+  if (d.recs.length) {
+    html += `<div class="advice-box">
+      <h4>💡 Таны хувийн зөвлөмж:</h4>
+      <ul>${d.recs.map(r=>`<li>${r}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  html += `<div style="text-align:center;margin-top:24px">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Манай зөвлөхтэй холбогдоод элсэлтийн бүрэн дэмжлэг авна уу</p>
+    <a href="tel:77001111" class="btn-primary" style="display:inline-flex;gap:8px">📞 Зөвлөхтэй холбогдох</a>
+  </div>`;
+
+  document.getElementById('resContent').innerHTML = html;
+}
+
+function resetCheck() {
+  document.querySelectorAll('.fstep').forEach(e => { e.classList.remove('active'); e.style.display=''; });
+  Object.keys(fileStores).forEach(k => { fileStores[k]=[]; document.getElementById(k).innerHTML=''; });
+  curFS = 1;
+  document.getElementById('fs1').classList.add('active');
+  for (let i=1;i<=4;i++){
+    const b=document.getElementById(`sb${i}`),l=document.getElementById(`sl${i}`);
+    b.classList.remove('active','done');l.classList.remove('active');
+    b.textContent=i;
+    if(i===1){b.classList.add('active');l.classList.add('active');}
+  }
+  document.getElementById('checker').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ═══════════════════════════════
+   MODAL
+═══════════════════════════════ */
+let tmrI;
+
+function openModal() {
+  document.getElementById('qModal').classList.add('open');
+  let s = 300;
+  clearInterval(tmrI);
+  tmrI = setInterval(()=>{
+    s--;
+    document.getElementById('tmr').textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    if(s<=0) clearInterval(tmrI);
+  },1000);
+}
+
+function closeModal() {
+  document.getElementById('qModal').classList.remove('open');
+  clearInterval(tmrI);
+}
+
+function paySuccess() {
+  closeModal();
+  showResults();
+}
+
+document.getElementById('qModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+function fmtC(el){el.value=el.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();}
+
+function scrollToChecker(){
+  document.getElementById('checker').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* Init */
+renderUnis();
+</script>
+</body>
+</html>
